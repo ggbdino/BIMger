@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIMger - Solução BIM Inteligente</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+        }
+        
+        .hero h1 { font-size: 42px; margin-bottom: 10px; }
+        .hero p { font-size: 16px; opacity: 0.95; }
+        
+        .content { padding: 40px 30px; }
+        
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .feature-list li {
+            padding: 12px 0;
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .feature-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .price {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .price-value {
+            font-size: 48px;
+            color: #667eea;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .cta-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .form-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .form-modal.active { display: flex; }
+        
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-container h2 { 
+            color: #333; 
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .form-container p {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        
+        .submit-btn:hover { transform: scale(1.02); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            margin-top: 15px;
+        }
+        
+        .error {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .success {
+            color: #27ae60;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1>🏗️ BIMger</h1>
+        <p>Solução inteligente para gestão BIM integrada</p>
+    </div>
+    
+    <div class="content">
+        <ul class="feature-list">
+            <li>Análise completa de modelos 3D</li>
+            <li>Integração com suas ferramentas BIM</li>
+            <li>Dashboards em tempo real</li>
+            <li>Suporte 24/7 via WhatsApp</li>
+            <li>Atualizações mensais incluídas</li>
+        </ul>
+        
+        <div class="price">
+            <div>Acesso por 360 dias</div>
+            <div class="price-value">R$ 45,00</div>
+            <div>Renovação automática anualmente</div>
+        </div>
+        
+        <button class="cta-button" onclick="openForm()">
+            💳 Comprar Agora com PIX
+        </button>
+    </div>
+</div>
+
+<div class="form-modal" id="formModal">
+    <div style="position: relative; width: 100%; display: flex; justify-content: center;">
+        <div class="form-container">
+            <span class="close-btn" onclick="closeForm()">&times;</span>
+            <h2>Dados para Cadastro</h2>
+            <p>Preencha as informações abaixo para continuar</p>
+            
+            <form id="purchaseForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input 
+                        type="text" 
+                        id="nome" 
+                        name="nome" 
+                        placeholder="João Silva"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp *</label>
+                    <input 
+                        type="tel" 
+                        id="whatsapp" 
+                        name="whatsapp" 
+                        placeholder="(61) 98129-7840"
+                        required
+                    >
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Prosseguir para Pagamento PIX
+                </button>
+                
+                <div class="loading" id="loading">
+                    ⏳ Processando seu cadastro...
+                </div>
+                
+                <div class="error" id="error"></div>
+                <div class="success" id="success"></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ⚠️ SUBSTITUA PELA SUA URL DO WEBHOOK N8N
+    const WEBHOOK_URL = 'https://n8n-n8n-start.kb0fgy.easypanel.host/webhook-test/bimger-compra';
+    
+    function openForm() {
+        document.getElementById('formModal').classList.add('active');
+    }
+    
+    function closeForm() {
+        document.getElementById('formModal').classList.remove('active');
+        document.getElementById('purchaseForm').reset();
+        document.getElementById('submitBtn').disabled = false;
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('error').style.display = 'none';
+        document.getElementById('success').style.display = 'none';
+    }
+    
+    async function handleSubmit(event) {
+        event.preventDefault();
+        
+        const nome = document.getElementById('nome').value.trim();
+        const whatsapp = document.getElementById('whatsapp').value.trim();
+        
+        const whatsappDigits = whatsapp.replace(/\D/g, '');
+        if (whatsappDigits.length < 10) {
+            showError('❌ WhatsApp inválido.');
+            return;
+        }
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const loading = document.getElementById('loading');
+        
+        submitBtn.disabled = true;
+        loading.style.display = 'block';
+        
+        try {
+            const response = await fetch(WEBHOOK_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    nome,
+                    whatsapp
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Erro: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            showSuccess('✅ Sucesso! Verifique seu WhatsApp.');
+            
+            setTimeout(() => {
+                closeForm();
+            }, 3000);
+            
+        } catch (error) {
+            showError(`❌ Erro: ${error.message}`);
+            submitBtn.disabled = false;
+            loading.style.display = 'none';
+        }
+    }
+    
+    function showError(message) {
+        const errorDiv = document.getElementById('error');
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+    }
+    
+    function showSuccess(message) {
+        const successDiv = document.getElementById('success');
+        successDiv.textContent = message;
+        successDiv.style.display = 'block';
+    }
+    
+    window.onclick = function(event) {
+        const modal = document.getElementById('formModal');
+        if (event.target === modal) {
+            closeForm();
+        }
+    }
+</script>
+
+</body>
+</html>
